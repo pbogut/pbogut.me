@@ -1,162 +1,112 @@
 {% extends "base.html" %}
 {% import "icons.html" as icons %}
 
-{% macro card_top_class(class="", label=true) %}
-    {{ class }}
-    mx-auto
-    mt-10
-    block
-    w-4/5
-    max-w-3xl
-    rounded-t-xl
-    text-center
-    text-xl
-    text-slate-300
-{% endmacro card_top_class %}
+{% macro social(id, label, url) %}
+    <a class="social-link" href="{{ url }}" aria-label="{{ label }}" target="_blank" rel="noopener">
+        {{ icons::svg(id=id, size="1.375rem", label=false) }}
+    </a>
+{% endmacro social %}
 
-{% macro card_bot_class(class="", label=true) %}
-    {{ class }}
-    mx-auto
-    mb-10
-    block
-    w-4/5
-    max-w-3xl
-    rounded-b-xl
-    text-center
-    text-xl
-    text-slate-300
-{% endmacro card_bot_class %}
+{% macro technologies(skills) %}
+    <ul class="technologies mt-4 flex flex-wrap gap-2">
+        {% for skill in skills %}
+            <li>{{ icons::svg(id=skill, size="1rem", outer_class="flex items-center gap-1.5") }}</li>
+        {% endfor %}
+    </ul>
+{% endmacro technologies %}
+
+{% block body_class %}portfolio{% endblock %}
 
 {% block content %}
-    <div class="mx-auto w-4/5 max-w-3xl text-center">
-        <h1 class="
-            mt-10
-            inline-block
-            h-20
-            bg-gradient-to-r
-            from-rose-500
-            to-indigo-700
-            bg-clip-text
-            text-5xl
-            font-bold
-            text-transparent
-            sm:text-6xl
-            ">Paweł Bogut</h1>
-    </div>
-    <div class="p-6 {{ self::card_top_class(class="bg-sky-600") }}">
-        <div class="float-left mr-2 w-24 duration-200 ease-in-out hover:w-28">
-            <img class="rounded-full border-4 border-sky-800" src="{{ get_url(path="/images/me-myself-and-i.jpg") }}" />
-        </div>
-        I am a software developer with commercial experience in PHP, Magento
-        and Laravel. However, for my side projects, I enjoy exploring other
-        technologies such as Elixir, Go and Rust.
-        <div class="clear-both"></div>
-    </div>
-    <div class="p-6 {{ self::card_bot_class(class="bg-sky-800") }}">
-        <a target="_blank" href="https://github.com/pbogut" class="mx-2 inline-block align-top text-slate-300 sm:mx-3">
-            {{ icons::svg(id="github", hover=true, label=false) }}
-        </a>
-        <a target="_blank" href="https://gitlab.com/pbogut" class="mx-2 inline-block align-top text-slate-300 sm:mx-3">
-            {{ icons::svg(id="gitlab", hover=true, label=false) }}
-        </a>
-        <a target="_blank" href="https://x.com/_pbogut" class="mx-2 inline-block align-top text-slate-300 sm:mx-3">
-            {{ icons::svg(id="x", hover=true, label=false) }}
-        </a>
-        <a target="_blank" href="https://www.linkedin.com/in/pbogut/" class="mx-2 inline-block align-top text-slate-300 sm:mx-3">
-            {{ icons::svg(id="linkedin", hover=true, label=false) }}
-        </a>
-    </div>
+<main class="layout">
+    <header class="profile">
+        <img class="portrait" src="{{ get_url(path="images/me-myself-and-i.jpg") }}" width="112" height="112" alt="Paweł Bogut">
+        <h1>Paweł Bogut<span aria-hidden="true">.</span></h1>
+        <p class="role">Software Developer</p>
+        <p class="bio">
+            I am a software developer with commercial experience in PHP, Magento
+            and Laravel. However, for my side projects, I enjoy exploring other
+            technologies such as Elixir, Go and Rust.
+        </p>
+        <nav class="mt-7 flex gap-3" aria-label="Social profiles">
+            {{ self::social(id="github", label="GitHub", url="https://github.com/pbogut") }}
+            {{ self::social(id="gitlab", label="GitLab", url="https://gitlab.com/pbogut") }}
+            {{ self::social(id="x", label="X", url="https://x.com/_pbogut") }}
+            {{ self::social(id="linkedin", label="LinkedIn", url="https://www.linkedin.com/in/pbogut/") }}
+        </nav>
+    </header>
 
-    <div class="p-6 {{ self::card_top_class(class="bg-violet-700") }}">
-        <span class="float-left">
-            {{ icons::svg(id="stars", size="1.5em", label=false) }}
-        </span>
-        <span class="pr-10">Skills</span>
-    </div>
-    <div class="px-2 py-6 {{ self::card_bot_class(class="bg-violet-900") }}">
-        {% set skills = load_data(path="content/skills.toml") %}
+    <div class="min-w-0 space-y-14 sm:space-y-16">
+        <section>
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 4 9 20"/></svg>
+                Skills
+            </h2>
+            {% set skills = load_data(path="content/skills.toml") %}
+            <ul class="skills grid grid-cols-3 gap-y-7 text-center sm:grid-cols-5">
+                {% for skill in skills.skills %}
+                    <li>
+                        {{ icons::svg(id=skill.name, size="2.125rem", outer_class="space-y-2") }}
+                        <div class="level" role="meter" aria-label="{{ skill.name }}" aria-valuenow="{{ skill.level }}">
+                            <div class="h-full animate-skill rounded-full" style="width: {{ skill.level }}%"></div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
 
-        {% for skill in skills.skills %}
-            <div class="m-4 inline-block align-top text-slate-300">
-                {{ icons::svg(id=skill.name) }}
-                <div class="m-auto h-1.5 w-10 overflow-hidden rounded-full bg-violet-500">
-                    <div class="h-1.5 animate-skill rounded-full bg-violet-300" style="width: {{ skill.level }}%"></div>
-                </div>
+        <section>
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2.5"/>
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v2"/>
+                </svg>
+                Work Experience
+            </h2>
+            {% set work = load_data(path="content/work_experience.toml") %}
+            {% for company in work.companies %}
+                <article class="job">
+                    <img width="48" height="48" src="{{ company.image }}" alt="" class="rounded-xl">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <div>
+                            <h3>{{ company.name }}</h3>
+                            <p class="position">{{ company.position }}</p>
+                        </div>
+                        <p class="period">{{ company.period }}</p>
+                    </div>
+                    <div class="job-details">
+                        <p>{{ company.description | safe }}</p>
+                        {{ self::technologies(skills=company.skills) }}
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></svg>
+                Projects
+            </h2>
+            {% set projects = load_data(path="content/projects.toml") %}
+            <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2">
+                {% for project in projects.projects %}
+                    <article class="project">
+                        <a href="{{ project.url }}" target="_blank" rel="noopener">
+                            <div class="preview" aria-hidden="true">
+                                <img src="{{ project.image }}" alt="" loading="lazy" onerror="this.hidden = true">
+                                {{ icons::svg(id="folder", size="3rem", label=false) }}
+                            </div>
+                            <h3 class="mt-4 flex items-center gap-2">
+                                {{ project.name }}
+                                {{ icons::svg(id="outlink", size="0.8em", label=false) }}
+                            </h3>
+                        </a>
+                        <p class="mt-2">{{ project.description | safe }}</p>
+                        {{ self::technologies(skills=project.skills) }}
+                    </article>
+                {% endfor %}
             </div>
-        {% endfor %}
+        </section>
     </div>
-
-    <div class="p-6 {{ self::card_top_class(class="bg-indigo-500") }}">
-        <span class="float-left">
-            {{ icons::svg(id="work", size="1.5em", label=false) }}
-        </span>
-        <span class="pr-10">Work Experience</span>
-    </div>
-    <div class="{{ self::card_bot_class(class="bg-indigo-700") }}">
-        {% set work = load_data(path="content/work_experience.toml") %}
-        {% for company in work.companies %}
-            <div class="border-b-2 border-b-indigo-600 p-6 last:border-b-0">
-                <div class="float-right text-right">
-                    <div class="text-sm">{{ company.period }}</div>
-                    <div class="ml-3 mt-2 inline-block w-14 overflow-hidden rounded-md border-2 border-indigo-600 sm:mt-5">
-                        <img src="{{ company.image }}" alt="{{ company.name }} logo" />
-                    </div>
-                </div>
-                <div class="mb-2 text-left text-lg">
-                    <strong>{{ company.name }}</strong>
-                    <span class="hidden sm:inline">-</span>
-                    <span class="block text-base italic sm:inline sm:text-lg">{{ company.position }}</span>
-                </div>
-                <div class="mb-4 text-left text-base">
-                    {{ company.description | safe }}
-                </div>
-                <div class="w-auto text-center">
-                    {% for skill in company.skills %}
-                    <div class="_first:ml-0 _last:mr-0 mx-2 my-0.5 inline-block">
-                    {{ icons::svg(id=skill, size="1em", label_pos="side") }}
-                    </div>
-                    {% endfor %}
-                </div>
-                <div class="clear-both"></div>
-            </div>
-        {% endfor %}
-    </div>
-
-    <div class="p-6 {{ self::card_top_class(class="bg-cyan-700") }}">
-        <span class="float-left">
-            {{ icons::svg(id="folder", size="1.5em", label=false) }}
-        </span>
-        <span class="pr-10">Projects</span>
-    </div>
-    <div class="{{ self::card_bot_class(class="bg-cyan-900") }}">
-        {% set projects = load_data(path="content/projects.toml") %}
-        {% for project in projects.projects %}
-            <div class="border-b-2 border-b-cyan-800 p-6 last:border-b-0">
-                <div class="mb-2 text-left text-lg">
-                    <a href="{{ project.url }}" class="mb-2 text-lg text-slate-300" target="_blank">
-                        <strong>{{ project.name }}</strong>
-                        <span class="ml-1 inline-block">
-                            {{ icons::svg(id="outlink", size="0.8em", label=false) }}
-                        </span>
-                    </a>
-                </div>
-                <a href="{{ project.url }}" target="_blank">
-                    <div class="mx-auto mb-3 h-32 w-48 rounded-xl border-2 border-cyan-700 bg-cyan-950 bg-cover bg-center bg-no-repeat sm:float-right sm:-mt-8 sm:ml-3"
-                        style="background-image: url({{ project.image }});">
-                    </div>
-                </a>
-                <div class="mb-4 text-left text-base">
-                    {{ project.description | safe}}
-                </div>
-                <div class="w-auto text-center">
-                    {% for skill in project.skills %}
-                    <div class="_first:ml-0 _last:mr-0 mx-2 my-0.5 inline-block">
-                        {{ icons::svg(id=skill, size="1em", label_pos="side") }}
-                    </div>
-                    {% endfor %}
-                </div>
-                <div class="clear-both"></div>
-            </div>
-        {% endfor %}
-    </div>
+</main>
 {% endblock content %}

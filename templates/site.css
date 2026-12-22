@@ -1,3 +1,288 @@
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+
+@font-face {
+    font-family: "DM Sans";
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "DM Sans";
+    font-weight: 100 1000;
+    font-display: swap;
+    src: url("../fonts/dm-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+.icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.portfolio {
+    --sky: #71c6ff;
+    --line: #ffffff21;
+    --heading: #f5f8ff;
+    background: #0a0f17 radial-gradient(ellipse 42rem 40rem at 10% 12%, #12253e 0%, transparent 90%) fixed;
+    color: #b2bece;
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.65;
+    color-scheme: dark;
+}
+
+.layout {
+    width: min(100% - 3rem, 42rem);
+    margin-inline: auto;
+    padding-block: 3rem 5rem;
+}
+
+.portfolio::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 12.5rem;
+    background: url("../images/night.svg") center 36% / cover no-repeat;
+    mask-image: linear-gradient(black 66%, transparent);
+    pointer-events: none;
+}
+
+.profile {
+    margin-bottom: 4rem;
+}
+
+.portrait {
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #0e1928, 0 0 0 5px #71c6ff80;
+    margin-left: 5px;
+}
+
+.profile h1 {
+    margin-top: 1.75rem;
+    font-size: clamp(2.5rem, 11vw, 3.875rem);
+    line-height: 1.08;
+    font-weight: 750;
+    letter-spacing: -0.06em;
+    color: var(--heading);
+}
+
+.profile h1 span, .role {
+    color: var(--sky);
+}
+
+.role {
+    margin-top: 0.375rem;
+    font-size: 1.375rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.bio {
+    max-width: 36rem;
+    margin-top: 1.25rem;
+    font-size: 1.0625rem;
+}
+
+.social-link {
+    display: grid;
+    place-items: center;
+    width: 2.875rem;
+    height: 2.875rem;
+    border: 1px solid #ffffff29;
+    border-radius: 0.875rem;
+    background: #ffffff0a;
+    color: #e2eaf5;
+    transition: color 150ms, background 150ms, border-color 150ms;
+}
+
+.social-link:is(:hover, :focus-visible) {
+    color: var(--sky);
+    background: #71c6ff12;
+    border-color: var(--sky);
+}
+
+.portfolio a:focus-visible {
+    outline: 2px solid var(--sky);
+    outline-offset: 4px;
+}
+
+@screen lg {
+    .layout {
+        --inset: clamp(2rem, 15svh - 4rem, 6rem);
+        width: min(88%, 74rem);
+        display: grid;
+        grid-template-columns: 36% 56%;
+        justify-content: space-between;
+        align-items: start;
+        padding-top: var(--inset);
+    }
+
+    .profile h1 {
+        font-size: min(4.85vw, 3.875rem);
+    }
+
+    .portrait { width: clamp(5rem, 12.5svh, 7rem); }
+    .bio { max-width: 24rem; }
+
+    .portfolio::before {
+        position: fixed;
+        inset: auto auto -1.5rem 0;
+        width: min(50vw, 66rem, 155svh - 41rem);
+        height: auto;
+        aspect-ratio: 800 / 520;
+        mask-image: linear-gradient(90deg, black 44%, transparent 92%);
+    }
+
+    @media (max-height: 39.99rem) {
+        .portfolio::before { display: none; }
+    }
+
+    @media (min-height: 40rem) {
+        .profile {
+            position: sticky;
+            top: var(--inset);
+        }
+    }
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: 2rem;
+    font-size: clamp(1.375rem, 4vw, 1.75rem);
+    font-weight: 650;
+    line-height: 1.25;
+    color: var(--heading);
+    letter-spacing: -0.035em;
+}
+
+.section-title svg {
+    width: 1.625rem;
+    fill: none;
+    stroke: var(--sky);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    margin-left: 0.5rem;
+    background: var(--line);
+}
+
+.skills {
+    color: #dae3ef;
+    font-weight: 500;
+}
+
+.skills span {
+    display: block;
+}
+
+.level {
+    margin: 0.5rem auto 0;
+    width: min(64%, 4.375rem);
+    height: 4px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #263345;
+}
+
+.level div {
+    background: linear-gradient(90deg, #448fee, var(--sky));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .level div { animation: none; }
+}
+
+.portfolio h3 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--heading);
+}
+
+.job {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.875rem 1.125rem;
+}
+
+.job + .job {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+}
+
+.position {
+    color: var(--sky);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.period {
+    color: #a4b2c7;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.job-details {
+    grid-column: 1 / -1;
+}
+
+@screen sm {
+    .job-details { grid-column: 2; }
+}
+
+.technologies li {
+    padding: 0.25rem 0.625rem;
+    background: #71c6ff0e;
+    border-radius: 0.5rem;
+    color: #9dcff1;
+}
+
+.technologies span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+}
+
+.project a {
+    display: block;
+    border-radius: 0.875rem;
+}
+
+.preview {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 2;
+    background: radial-gradient(ellipse at bottom, #1e3854, #111b2b);
+    border: 1px solid var(--line);
+    border-radius: inherit;
+    color: var(--sky);
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.preview img:not([hidden]) + span {
+    display: none;
+}
+
+.project h3 svg, .project a:is(:hover, :focus-visible) h3 {
+    color: var(--sky);
+}
