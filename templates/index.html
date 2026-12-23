@@ -19,7 +19,7 @@
 
 {% block content %}
 <main class="layout">
-    <header class="profile">
+    <header class="profile mb-16 lg:mb-0">
         <img class="portrait" src="{{ get_url(path="images/me-myself-and-i.jpg") }}" width="112" height="112" alt="Paweł Bogut">
         <h1>Paweł Bogut<span aria-hidden="true">.</span></h1>
         <p class="role">Software Developer</p>
@@ -34,9 +34,17 @@
             {{ self::social(id="x", label="X", url="https://x.com/_pbogut") }}
             {{ self::social(id="linkedin", label="LinkedIn", url="https://www.linkedin.com/in/pbogut/") }}
         </nav>
+
+        <section class="hobby">
+            <div>
+                <h2>Beyond the keyboard</h2>
+                <p>I fly FPV drones for fun.</p>
+            </div>
+            <img src="{{ get_url(path="images/fpv.svg") }}" width="800" height="450" alt="">
+        </section>
     </header>
 
-    <div class="min-w-0 space-y-14 sm:space-y-16">
+    <div class="min-w-0 space-y-14 pb-20 sm:space-y-16">
         <section>
             <h2 class="section-title">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M15 4 9 20"/></svg>
