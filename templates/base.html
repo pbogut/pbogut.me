@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width">
         <title>Paweł Bogut - Software Developer</title>
-        <link rel="stylesheet" href="{{ get_url(path="css/site.css") }}" type="text/css">
+        <link rel="stylesheet" href="{{ get_url(path="css/site.css", cachebust=config.mode == "build") }}" type="text/css">
 
         <meta property="og:title" content="Paweł Bogut" />
         <meta property="og:type" content="website" />
